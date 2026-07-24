@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from pydantic import BaseModel
+
 from app.auth.database import users_db
 from app.auth.auth import (
     hash_password,
@@ -11,14 +13,19 @@ from app.auth.auth import (
 router = APIRouter()
 
 
-class User(BaseModel):
+class RegisterUser(BaseModel):
     username: str
     password: str
     role: str
 
 
+class LoginUser(BaseModel):
+    username: str
+    password: str
+
+
 @router.post("/register")
-def register(user: User):
+def register(user: RegisterUser):
 
     users_db[user.username] = {
         "password": hash_password(user.password),
@@ -31,7 +38,7 @@ def register(user: User):
 
 
 @router.post("/login")
-def login(user: User):
+def login(user: LoginUser):
 
     db_user = users_db.get(
         user.username

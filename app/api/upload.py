@@ -62,9 +62,8 @@ async def upload_pdf(
         file.filename
     )
 
+    print(chunks[0].metadata)
+
     return {
         "message": f"{file.filename} uploaded successfully"
     }
-
-    print(f"Uploaded File: {file.filename}")
-    print(chunks[0].metadata)
